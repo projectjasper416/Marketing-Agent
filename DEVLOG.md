@@ -51,3 +51,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** Application DB code will set transaction-local `app.tenant_id` before tenant-scoped queries.
 **Next:** Add backend settings and database connection utilities.
 **Flag for Vinay:** Local environment needs Docker or another Postgres instance for live migration verification.
+
+## 2026-05-11 — Backend Settings and DB Utilities
+
+**Built:** Added Pydantic settings, cached settings access, asyncpg pool lifecycle helpers, and transaction-local tenant context helpers for RLS.
+**Verified:** Config and Postgres utility unit tests pass.
+**Worked:** DB utility layer now has an explicit `set_config('app.tenant_id', ..., true)` path for tenant-scoped transactions.
+**Broke:** Nothing.
+**Assumptions:** Repositories will use `tenant_connection()` or equivalent before tenant-scoped queries.
+**Next:** Add Clerk-compatible auth and tenant middleware.
+**Flag for Vinay:** None.
