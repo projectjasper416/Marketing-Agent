@@ -17,7 +17,17 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Built:** Added README, DEVLOG, `.gitignore`, `.env.example`, and Epic 1 spec placeholder.
 **Verified:** Root files exist and are ready for the next task.
 **Worked:** Basic project metadata and guardrails are in place.
-**Broke:** Nothing.
+**Broke:** Initial commit failed because git identity was not configured; fixed by setting repo-local `user.name` and `user.email`.
 **Assumptions:** Local dev auth can be represented by `LOCAL_DEV_AUTH=true` in `.env.example`, but must remain documented as local-only.
 **Next:** Add Docker Compose for local Postgres and Redis.
+**Flag for Vinay:** None.
+
+## 2026-05-11 — Local Postgres and Redis Services
+
+**Built:** Added Docker Compose services for `pgvector/pgvector:pg16` Postgres and `redis:7-alpine`, with health checks and named Postgres volume.
+**Verified:** Docker is not installed in this environment, so `docker compose` could not run. Verified the YAML parses successfully with Python and contains the `postgres` and `redis` services.
+**Worked:** The service layout matches the Epic 1 local infrastructure requirement.
+**Broke:** Nothing.
+**Assumptions:** Local Postgres can expose port 5432 and Redis can expose port 6379 on this machine.
+**Next:** Scaffold the FastAPI backend.
 **Flag for Vinay:** None.

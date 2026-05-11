@@ -25,10 +25,11 @@ Copy environment template:
 cp .env.example .env
 ```
 
-Start services once Docker Compose is added:
+Start local infrastructure:
 
 ```bash
 docker compose up -d postgres redis
+docker compose ps
 ```
 
 Backend and frontend setup commands will be added as the implementation progresses.
