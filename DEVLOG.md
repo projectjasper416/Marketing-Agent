@@ -81,3 +81,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** The local-dev memory store is allowed only when `LOCAL_DEV_AUTH=true`; production paths without an initialized DB pool raise instead of silently falling back.
 **Next:** Build onboarding crawl and KB extraction service.
 **Flag for Vinay:** None.
+
+## 2026-05-11 — Onboarding Crawl and KB Extraction
+
+**Built:** Added safe HTTP(S) crawler, deterministic HTML-to-Product-KB extraction, and Product KB embedding-content serialization.
+**Verified:** KB extraction tests pass; full backend test suite passes.
+**Worked:** Extraction uses title/meta description/H1 fallbacks and marks ICP/CTA as `[VERIFY]` for founder review.
+**Broke:** Nothing.
+**Assumptions:** Epic 1 extraction is deterministic and non-LLM; richer AI extraction belongs later once credentials and UX are ready.
+**Next:** Add onboarding API routes.
+**Flag for Vinay:** None.
