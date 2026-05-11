@@ -61,3 +61,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** Repositories will use `tenant_connection()` or equivalent before tenant-scoped queries.
 **Next:** Add Clerk-compatible auth and tenant middleware.
 **Flag for Vinay:** None.
+
+## 2026-05-11 — Clerk-Compatible Auth and Tenant Context
+
+**Built:** Added Clerk JWT verification path, local-dev auth via `X-Dev-User-Id`, tenant context dependency, and protected `/api/me` route.
+**Verified:** Auth middleware tests pass for missing auth, local-dev user resolution, and stable tenant id generation; full backend test suite passes.
+**Worked:** Local dev path is explicit and production path requires a bearer token.
+**Broke:** `python-jose` is not installed in the current tool environment, causing test collection to fail when imported at module load. Fixed by importing `python-jose` lazily only inside the production JWT verification function; local-dev auth tests no longer require production JWT dependencies.
+**Assumptions:** Until the tenant repository is added, Epic 1 local-dev tenant ids use a stable UUID derived from `clerk_user_id`; DB-backed get/create will replace this for real persistence.
+**Next:** Add Product KB models and repository.
+**Flag for Vinay:** None.
