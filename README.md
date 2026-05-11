@@ -40,6 +40,13 @@ python -m pip install -e .
 python -m pytest -q
 ```
 
+Run database migrations after local Postgres is running:
+
+```bash
+cd backend
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/marketingagent python db/migrate.py
+```
+
 Frontend setup commands will be added as the implementation progresses.
 
 ## Verification

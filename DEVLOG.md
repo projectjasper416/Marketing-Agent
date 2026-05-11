@@ -41,3 +41,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** Backend tests run from the `backend/` directory with `pythonpath = ["."]` in pytest config.
 **Next:** Add initial database schema and RLS migration.
 **Flag for Vinay:** None.
+
+## 2026-05-11 — Initial Database Schema and RLS
+
+**Built:** Added SQL migration for required tables, `pgcrypto`, `vector`, RLS enablement, and tenant-isolation policies using `app.tenant_id`; added a small async migration runner and schema tests.
+**Verified:** Schema file tests pass. Docker is unavailable in this environment, so live Postgres migration execution is deferred until Docker/local Postgres is available.
+**Worked:** The migration preserves the MVP schema while adding RLS coverage for `kb_embeddings`.
+**Broke:** Live DB migration could not be run because Docker is not installed here.
+**Assumptions:** Application DB code will set transaction-local `app.tenant_id` before tenant-scoped queries.
+**Next:** Add backend settings and database connection utilities.
+**Flag for Vinay:** Local environment needs Docker or another Postgres instance for live migration verification.
