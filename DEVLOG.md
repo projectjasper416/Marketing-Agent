@@ -62,6 +62,16 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Next:** Add Clerk-compatible auth and tenant middleware.
 **Flag for Vinay:** None.
 
+## 2026-05-11 — Supabase Backend and Auth Pivot
+
+**Built:** Replaced Clerk-oriented auth/config with Supabase Auth JWT verification, renamed authenticated user context to `auth_user_id`, updated tenant schema to reference Supabase `auth.users.id`, and updated docs/env examples.
+**Verified:** Supabase JWT route test and full backend test suite pass.
+**Worked:** Supabase is now the backend contract for auth and Postgres database while preserving local-dev auth for tests.
+**Broke:** Initial push/auth had already been resolved; no implementation breakage in this change.
+**Assumptions:** API routes verify Supabase access tokens using `SUPABASE_JWT_SECRET`; direct Supabase client usage can be added when onboarding routes are implemented.
+**Next:** Continue Epic 1 from onboarding API routes.
+**Flag for Vinay:** None.
+
 ## 2026-05-11 — Clerk-Compatible Auth and Tenant Context
 
 **Built:** Added Clerk JWT verification path, local-dev auth via `X-Dev-User-Id`, tenant context dependency, and protected `/api/me` route.

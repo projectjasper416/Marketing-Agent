@@ -1,19 +1,18 @@
 from dataclasses import dataclass
 from typing import Any
 
-import httpx
 from fastapi import Header, HTTPException, Request, status
 
 from config import get_settings
 
 
 class JWTVerificationError(Exception):
-    """Raised when a Clerk JWT cannot be verified."""
+    """Raised when a Supabase JWT cannot be verified."""
 
 
 @dataclass(frozen=True)
 class AuthenticatedUser:
-    clerk_user_id: str
+    auth_user_id: str
     claims: dict[str, Any]
 
 
@@ -26,8 +25,8 @@ async def get_authenticated_user(
 
     if settings.local_dev_auth and x_dev_user_id:
         user = AuthenticatedUser(
-            clerk_user_id=x_dev_user_id,
-            claims={"sub": x_dev_user_id, "mode": "local_dev"},
+            auth_user_id=x_dev_user_id,
+            claims={"sub": x_dev_user_id, "role": "authenticated", "mode": "local_dev"},
         )
         request.state.authenticated_user = user
         return user
@@ -40,11 +39,11 @@ async def get_authenticated_user(
 
     token = authorization.removeprefix("Bearer ").strip()
     try:
-        claims = await verify_clerk_jwt(token)
+        claims = verify_supabase_jwt(token)
     except JWTVerificationError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid bearer token",
+            detail="Invalid Supabase access token",
         ) from exc
 
     subject = claims.get("sub")
@@ -54,36 +53,35 @@ async def get_authenticated_user(
             detail="Token missing subject",
         )
 
-    user = AuthenticatedUser(clerk_user_id=subject, claims=claims)
+    user = AuthenticatedUser(auth_user_id=subject, claims=claims)
     request.state.authenticated_user = user
     return user
 
 
-async def verify_clerk_jwt(token: str) -> dict[str, Any]:
-    try:
-        from jose import JWTError, jwt
-    except ModuleNotFoundError as exc:
-        raise JWTVerificationError("python-jose is required for Clerk JWT verification") from exc
+def verify_supabase_jwt(token: str) -> dict[str, Any]:
+    """Verify a Supabase Auth access token using the project's JWT secret.
 
+    Supabase signs standard access tokens with the project JWT secret. We keep
+    this verifier small and explicit so every protected route can resolve the
+    Supabase `auth.users.id` value from the token `sub` claim.
+    """
     settings = get_settings()
+    if not settings.supabase_jwt_secret:
+        raise JWTVerificationError("SUPABASE_JWT_SECRET is required")
+
     try:
-        unverified_header = jwt.get_unverified_header(token)
-        kid = unverified_header.get("kid")
-        async with httpx.AsyncClient(timeout=10) as client:
-            response = await client.get(settings.clerk_jwks_url)
-            response.raise_for_status()
-            jwks = response.json()
+        import jwt
+        from jwt import InvalidTokenError
+    except ModuleNotFoundError as exc:
+        raise JWTVerificationError("PyJWT is required for Supabase JWT verification") from exc
 
-        key = next((candidate for candidate in jwks.get("keys", []) if candidate.get("kid") == kid), None)
-        if key is None:
-            raise JWTVerificationError("No matching JWKS key")
-
+    try:
         return jwt.decode(
             token,
-            key,
-            algorithms=[unverified_header.get("alg", "RS256")],
-            issuer=settings.clerk_issuer,
+            settings.supabase_jwt_secret,
+            algorithms=["HS256"],
+            audience="authenticated",
             options={"verify_aud": False},
         )
-    except (JWTError, httpx.HTTPError) as exc:
-        raise JWTVerificationError("Unable to verify Clerk JWT") from exc
+    except InvalidTokenError as exc:
+        raise JWTVerificationError("Unable to verify Supabase JWT") from exc

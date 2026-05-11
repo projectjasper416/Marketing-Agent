@@ -9,7 +9,7 @@ Build the local MVP foundation for MarketingAgent without starting Epic 2 conten
 - Local repo runs with Docker Compose.
 - Postgres has required schema, pgcrypto/vector extensions, RLS enabled, and tenant policies.
 - Backend health route works.
-- Clerk-compatible middleware resolves tenant context.
+- Supabase Auth middleware resolves tenant context.
 - Onboarding flow accepts a product URL, extracts/stores Product KB, and creates an embedding record or documented local stub.
 - Frontend onboarding screen can submit/review KB.
 - LangGraph stub graph exists.

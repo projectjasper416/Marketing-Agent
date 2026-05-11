@@ -5,6 +5,7 @@ def test_settings_load_defaults():
     settings = Settings()
     assert settings.database_url == "postgresql://postgres:postgres@localhost:5432/marketingagent"
     assert settings.redis_url == "redis://localhost:6379/0"
+    assert settings.supabase_url == "http://localhost:54321"
     assert settings.local_dev_auth is False
 
 

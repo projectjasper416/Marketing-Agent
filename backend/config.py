@@ -6,8 +6,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     database_url: str = "postgresql://postgres:postgres@localhost:5432/marketingagent"
     redis_url: str = "redis://localhost:6379/0"
-    clerk_jwks_url: str = "http://localhost:8000/dev/null-jwks"
-    clerk_issuer: str = "http://localhost:8000/dev"
+    supabase_url: str = "http://localhost:54321"
+    supabase_anon_key: str = ""
+    supabase_service_role_key: str = ""
+    supabase_jwt_secret: str = ""
     local_dev_auth: bool = False
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")

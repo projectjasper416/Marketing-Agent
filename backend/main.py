@@ -15,5 +15,5 @@ async def health() -> dict[str, str]:
 async def read_me(tenant: TenantContext = Depends(require_tenant_context)) -> dict[str, str]:
     return {
         "tenant_id": tenant.tenant_id,
-        "clerk_user_id": tenant.clerk_user_id,
+        "auth_user_id": tenant.auth_user_id,
     }

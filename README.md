@@ -9,7 +9,7 @@ Epic 1 builds the local foundation only:
 - local Postgres + Redis
 - FastAPI backend skeleton
 - required database schema and RLS
-- Clerk-compatible auth/tenant middleware
+- Supabase Auth tenant middleware
 - onboarding KB extraction/storage
 - LangGraph stub graph
 - manual research trigger that logs to `agent_runs`
@@ -19,10 +19,11 @@ Do not start Epic 2 features until Vinay approves the Epic 1 STOP checkpoint.
 
 ## Local Setup
 
-Copy environment template:
+Copy environment template and fill Supabase values from your Supabase project settings:
 
 ```bash
 cp .env.example .env
+# set SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_JWT_SECRET
 ```
 
 Start local infrastructure:
