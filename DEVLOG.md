@@ -71,3 +71,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** Until the tenant repository is added, Epic 1 local-dev tenant ids use a stable UUID derived from `clerk_user_id`; DB-backed get/create will replace this for real persistence.
 **Next:** Add Product KB models and repository.
 **Flag for Vinay:** None.
+
+## 2026-05-11 — Product KB Models and Repository
+
+**Built:** Added Pydantic models for Product KB, competitors, agent runs, and performance metrics; added Product KB repository functions for create/latest lookup and embedding stubs.
+**Verified:** Product KB model/repository tests pass; full backend test suite passes.
+**Worked:** Repository methods preserve tenant filtering and have a local-dev memory store for tests when no DB pool is initialized.
+**Broke:** Nothing.
+**Assumptions:** The local-dev memory store is allowed only when `LOCAL_DEV_AUTH=true`; production paths without an initialized DB pool raise instead of silently falling back.
+**Next:** Build onboarding crawl and KB extraction service.
+**Flag for Vinay:** None.
