@@ -31,3 +31,13 @@ Running implementation log for MarketingAgent. Every completed task must append 
 **Assumptions:** Local Postgres can expose port 5432 and Redis can expose port 6379 on this machine.
 **Next:** Scaffold the FastAPI backend.
 **Flag for Vinay:** None.
+
+## 2026-05-11 — FastAPI Backend Scaffold
+
+**Built:** Added backend `pyproject.toml`, FastAPI app entrypoint, package directories, and a health-check test.
+**Verified:** Backend pytest suite passes with the `/health` endpoint returning `{ "status": "ok" }`. Local tool Python is 3.11.15, while project metadata requires Python 3.12 for target runtime.
+**Worked:** Minimal API scaffold is ready for database/auth work.
+**Broke:** Nothing.
+**Assumptions:** Backend tests run from the `backend/` directory with `pythonpath = ["."]` in pytest config.
+**Next:** Add initial database schema and RLS migration.
+**Flag for Vinay:** None.

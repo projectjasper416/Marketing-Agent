@@ -32,7 +32,15 @@ docker compose up -d postgres redis
 docker compose ps
 ```
 
-Backend and frontend setup commands will be added as the implementation progresses.
+Install and test the backend:
+
+```bash
+cd backend
+python -m pip install -e .
+python -m pytest -q
+```
+
+Frontend setup commands will be added as the implementation progresses.
 
 ## Verification
 
