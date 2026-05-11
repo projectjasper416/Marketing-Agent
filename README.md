@@ -1,0 +1,44 @@
+# MarketingAgent
+
+MarketingAgent is a 24x7 autonomous marketing co-pilot for B2B SaaS founders.
+
+## Epic 1 Scope
+
+Epic 1 builds the local foundation only:
+
+- local Postgres + Redis
+- FastAPI backend skeleton
+- required database schema and RLS
+- Clerk-compatible auth/tenant middleware
+- onboarding KB extraction/storage
+- LangGraph stub graph
+- manual research trigger that logs to `agent_runs`
+- basic Next.js onboarding/dashboard UI
+
+Do not start Epic 2 features until Vinay approves the Epic 1 STOP checkpoint.
+
+## Local Setup
+
+Copy environment template:
+
+```bash
+cp .env.example .env
+```
+
+Start services once Docker Compose is added:
+
+```bash
+docker compose up -d postgres redis
+```
+
+Backend and frontend setup commands will be added as the implementation progresses.
+
+## Verification
+
+Epic 1 will be considered complete only when:
+
+```bash
+./scripts/verify-epic-1.sh
+```
+
+passes and the local onboarding → KB save → run research flow is manually verified.
